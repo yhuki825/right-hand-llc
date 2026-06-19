@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>合同会社Right Hand | ビジネスの可能性を広げる、信頼の「右腕」</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            deep:    '#080F1E',
+                            navy:    '#0F172A',
+                            primary: '#2563EB',
+                            vivid:   '#3B82F6',
+                            accent:  '#10B981',
+                            light:   '#F0F4FF',
+                        }
+                    },
+                    fontFamily: {
+                        sans:  ['"Noto Sans JP"', '"Inter"', 'sans-serif'],
+                        serif: ['"Noto Serif JP"', 'serif'],
+                    },
+                    backgroundImage: {
+                        'hero-mesh': 'radial-gradient(at 80% 10%, rgba(37,99,235,0.18) 0px, transparent 55%), radial-gradient(at 5% 85%, rgba(16,185,129,0.12) 0px, transparent 50%), radial-gradient(at 50% 50%, rgba(59,130,246,0.06) 0px, transparent 60%)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+JP:wght@300;400;500;700;900&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
+
+    <!-- AOS -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+    <style>
+        /* ===== Base ===== */
+        *, *::before, *::after { box-sizing: border-box; }
+
+        /* ===== Custom Scrollbar ===== */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #F0F4FF; }
+        ::-webkit-scrollbar-thumb { background: #2563EB; border-radius: 3px; }
+
+        /* ===== Gradient Text ===== */
+        .gradient-text {
+            background: linear-gradient(135deg, #2563EB 0%, #10B981 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ===== Noise Texture Overlay ===== */
+        .noise::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ===== Blur Orbs ===== */
+        .orb {
+            position: absolute;
+            border-radius: 9999px;
+            filter: blur(90px);
+            pointer-events: none;
+        }
+
+        /* ===== Nav link underline animation ===== */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #2563EB, #10B981);
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* ===== Hero section ===== */
+        .hero-bg {
+            background: linear-gradient(135deg, #080F1E 0%, #0F172A 60%, #0a1628 100%);
+        }
+
+        /* ===== Animated badge dot ===== */
+        @keyframes ping-slow {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.8); opacity: 0; }
+        }
+        .ping-slow { animation: ping-slow 2s ease-in-out infinite; }
+
+        /* ===== Section label ===== */
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #2563EB;
+        }
+        .section-label::before {
+            content: '';
+            display: block;
+            width: 20px;
+            height: 2px;
+            background: linear-gradient(90deg, #2563EB, #10B981);
+            border-radius: 2px;
+        }
+
+        /* ===== Gradient border card ===== */
+        .grad-border {
+            position: relative;
+            border-radius: 1.5rem;
+            background: white;
+        }
+        .grad-border::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: calc(1.5rem + 1px);
+            background: linear-gradient(135deg, rgba(37,99,235,0.3), rgba(16,185,129,0.2));
+            z-index: -1;
+        }
+
+        /* ===== Hover lift ===== */
+        .hover-lift {
+            transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 48px -12px rgba(37,99,235,0.18);
+        }
+
+        /* ===== Divider wave ===== */
+        .wave-divider svg { display: block; }
+
+        /* ===== Mobile menu ===== */
+        #mobile-menu {
+            transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1), opacity 0.3s ease;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        #mobile-menu.open {
+            max-height: 400px;
+            opacity: 1;
+        }
+
+        /* ===== Table row hover ===== */
+        .profile-row:hover { background: #F0F4FF; }
+        .profile-row { transition: background 0.2s; }
+
+        /* ===== Floating badge ===== */
+        .floating-badge {
+            animation: float 4s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* ===== Number counter style ===== */
+        .stat-num {
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
+</head>
+<body class="text-brand-navy bg-white font-sans antialiased overflow-x-hidden">
+
+<!-- ========================================================
+     NAVIGATION
+======================================================== -->
+<header id="site-header" class="fixed top-0 left-0 w-full z-50 transition-all duration-500">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="flex items-center justify-between h-20">
+
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 bg-gradient-to-br from-brand-primary to-brand-accent rounded-xl flex items-center justify-center text-white shadow-lg shadow-blue-500/30 group-hover:scale-105 transition-transform duration-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                        <path d="M21 7h-6V5c0-1.65-1.35-3-3-3S9 3.45 9 5v2H3c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zm-10-2c0-.55.45-1 1-1s1 .45 1 1v2h-2V5zm10 14H3V9h18v10z"/>
+                        <path d="M12 12h2v5h-2zm-3 2h2v3H9zm6-1h2v4h-2z"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-[10px] text-slate-400 block tracking-[0.2em] font-bold leading-none mb-0.5">合同会社</span>
+                    <span class="text-lg font-black tracking-wider text-slate-800 group-hover:text-brand-primary transition-colors leading-none">Right Hand</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="#concept" class="nav-link text-sm font-medium text-slate-600 hover:text-brand-primary transition-colors">コンセプト</a>
+                <a href="#services" class="nav-link text-sm font-medium text-slate-600 hover:text-brand-primary transition-colors">事業内容</a>
+                <a href="#message" class="nav-link text-sm font-medium text-slate-600 hover:text-brand-primary transition-colors">メッセージ</a>
+                <a href="#company" class="nav-link text-sm font-medium text-slate-600 hover:text-brand-primary transition-colors">会社概要</a>
+            </nav>
+
+            <!-- Hamburger -->
+            <button id="hamburger" class="md:hidden w-10 h-10 flex flex-col items-center justify-center gap-1.5 rounded-xl hover:bg-slate-100 transition-colors" aria-label="メニュー">
+                <span class="ham-line block w-5 h-0.5 bg-slate-700 rounded transition-all duration-300"></span>
+                <span class="ham-line block w-5 h-0.5 bg-slate-700 rounded transition-all duration-300"></span>
+                <span class="ham-line block w-3.5 h-0.5 bg-slate-700 rounded transition-all duration-300 self-end"></span>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden bg-white border-t border-slate-100 rounded-b-2xl shadow-xl">
+            <nav class="flex flex-col py-4">
+                <a href="#concept"  class="px-6 py-3 text-sm font-medium text-slate-700 hover:text-brand-primary hover:bg-blue-50 transition-colors">コンセプト</a>
+                <a href="#services" class="px-6 py-3 text-sm font-medium text-slate-700 hover:text-brand-primary hover:bg-blue-50 transition-colors">事業内容</a>
+                <a href="#message"  class="px-6 py-3 text-sm font-medium text-slate-700 hover:text-brand-primary hover:bg-blue-50 transition-colors">メッセージ</a>
+                <a href="#company"  class="px-6 py-3 text-sm font-medium text-slate-700 hover:text-brand-primary hover:bg-blue-50 transition-colors">会社概要</a>
+            </nav>
+        </div>
+    </div>
+</header>
+
+
+<!-- ========================================================
+     HERO SECTION
+======================================================== -->
+<section class="relative min-h-screen flex items-center hero-bg overflow-hidden">
+
+    <!-- Background orbs -->
+    <div class="orb w-[700px] h-[700px] bg-brand-primary/20 top-[-200px] right-[-200px]"></div>
+    <div class="orb w-[500px] h-[500px] bg-brand-accent/10 bottom-[-100px] left-[-150px]"></div>
+    <div class="orb w-[300px] h-[300px] bg-blue-400/10 top-1/2 left-1/3"></div>
+
+    <!-- Grid pattern overlay -->
+    <div class="absolute inset-0 opacity-[0.04]"
+         style="background-image: linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px); background-size: 60px 60px;">
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 pt-32 pb-28 md:pt-40 md:pb-36 relative z-10 w-full">
+        <div class="grid lg:grid-cols-12 gap-16 items-center">
+
+            <!-- Text Column -->
+            <div class="lg:col-span-7 space-y-8" data-aos="fade-right" data-aos-duration="900">
+
+                <!-- Badge -->
+                <div class="inline-flex items-center gap-2.5 bg-white/10 backdrop-blur-sm border border-white/20 text-blue-300 px-4 py-2 rounded-full text-xs font-bold tracking-widest">
+                    <span class="w-1.5 h-1.5 bg-brand-accent rounded-full ping-slow"></span>
+                    YOUR STRATEGIC PARTNER
+                </div>
+
+                <!-- Headline -->
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.15] tracking-tight text-white">
+                    ビジネスを最大化する、<br>
+                    あなたの<span class="gradient-text">「右腕」</span>として
+                </h1>
+
+                <!-- Body -->
+                <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                    合同会社Right Handは、企業や個人事業主様の持続的な成長を支援するビジネスパートナーです。広告戦略による攻めの集客から、正確・迅速なデータ入力による守りの業務効率化まで、実務に寄り添い、確かな成果をお届けします。
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                    <a href="#services"
+                       class="group inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-brand-primary to-blue-500 hover:from-blue-600 hover:to-brand-primary text-white font-semibold rounded-xl shadow-xl shadow-blue-500/30 transition-all duration-300 hover:-translate-y-0.5">
+                        事業内容を見る
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                        </svg>
+                    </a>
+                    <a href="#concept"
+                       class="inline-flex items-center justify-center px-8 py-4 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20 text-white font-semibold rounded-xl transition-all duration-300 hover:-translate-y-0.5">
+                        私たちの想い
+                    </a>
+                </div>
+
+                <!-- Stats row -->
+                <div class="flex gap-8 pt-4 border-t border-white/10">
+                    <div>
+                        <div class="stat-num text-2xl font-black text-white">2<span class="text-brand-accent">事業</span></div>
+                        <div class="text-xs text-slate-400 mt-0.5">広告 × データ入力</div>
+                    </div>
+                    <div class="w-px bg-white/10"></div>
+                    <div>
+                        <div class="stat-num text-2xl font-black text-white"><span class="text-brand-accent">迅速</span>対応</div>
+                        <div class="text-xs text-slate-400 mt-0.5">スピードと品質を両立</div>
+                    </div>
+                    <div class="w-px bg-white/10"></div>
+                    <div>
+                        <div class="stat-num text-2xl font-black text-white"><span class="text-brand-accent">高品質</span></div>
+                        <div class="text-xs text-slate-400 mt-0.5">妥協のない成果物</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visual Column -->
+            <div class="lg:col-span-5 relative" data-aos="fade-left" data-aos-duration="900" data-aos-delay="200">
+                <div class="relative w-full max-w-[520px] mx-auto">
+
+                    <!-- Glow behind image -->
+                    <div class="absolute inset-4 bg-gradient-to-tr from-brand-primary to-brand-accent rounded-3xl opacity-30 blur-2xl"></div>
+
+                    <!-- Main image frame -->
+                    <div class="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=85"
+                             alt="ビジネスミーティング"
+                             class="w-full aspect-[4/3] object-cover"
+                             onerror="this.src='https://placehold.co/900x675/2563EB/ffffff?text=Right+Hand'">
+                        <!-- Gradient overlay -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-deep/70 via-transparent to-transparent"></div>
+                    </div>
+
+                    <!-- Floating badge — bottom left -->
+                    <div class="floating-badge absolute -bottom-5 -left-5 bg-white rounded-2xl px-5 py-4 shadow-2xl flex items-center gap-3 border border-slate-100">
+                        <div class="w-10 h-10 rounded-full bg-emerald-50 flex items-center justify-center text-brand-accent flex-shrink-0">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-[10px] text-slate-400 font-bold tracking-wider">業務効率化</div>
+                            <div class="text-sm font-black text-slate-800">最大化を目指す</div>
+                        </div>
+                    </div>
+
+                    <!-- Floating badge — top right -->
+                    <div class="floating-badge absolute -top-5 -right-5 bg-gradient-to-br from-brand-primary to-blue-600 rounded-2xl px-5 py-4 shadow-2xl flex items-center gap-3" style="animation-delay: 1.5s;">
+                        <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-white flex-shrink-0">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-[10px] text-blue-200 font-bold tracking-wider">GROWTH</div>
+                            <div class="text-sm font-black text-white">攻めの集客</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wave divider -->
+    <div class="wave-divider absolute bottom-0 left-0 w-full">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 80" preserveAspectRatio="none" class="w-full h-16 md:h-20">
+            <path d="M0,40 C240,80 480,0 720,40 C960,80 1200,0 1440,40 L1440,80 L0,80 Z" fill="#ffffff"/>
+        </svg>
+    </div>
+</section>
+
+
+<!-- ========================================================
+     CONCEPT SECTION
+======================================================== -->
+<section id="concept" class="py-28 bg-white relative overflow-hidden">
+
+    <!-- Subtle background accent -->
+    <div class="orb w-[600px] h-[600px] bg-brand-light top-[-100px] right-[-200px] opacity-60"></div>
+
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+
+        <!-- Section header -->
+        <div class="text-center max-w-2xl mx-auto mb-20" data-aos="fade-up">
+            <span class="section-label mx-auto justify-center">CONCEPT</span>
+            <h2 class="text-3xl sm:text-4xl font-black mt-4 text-slate-900 tracking-tight leading-snug">
+                攻めと守りの両輪で、<br>事業を次なるステージへ
+            </h2>
+            <div class="w-16 h-1 bg-gradient-to-r from-brand-primary to-brand-accent mx-auto mt-6 rounded-full"></div>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+            <!-- Left: Text -->
+            <div class="space-y-6" data-aos="fade-right">
+                <h3 class="text-2xl font-bold text-slate-800 leading-snug">
+                    常にあなたのそばで、<br>本当に必要とされるサポートを。
+                </h3>
+                <p class="text-slate-600 leading-relaxed">
+                    ビジネスを進める上で、アイデアを形にし、顧客を惹きつける「攻め」の施策は不可欠です。しかし、それと同時に日々の確実なデータ処理や、バックオフィスの「守り」が盤石でなければ、企業は持続的な成長を遂げることはできません。
+                </p>
+                <p class="text-slate-600 leading-relaxed">
+                    私たち合同会社Right Handは、広告業というクリエイティブでインパクトのある「攻め」の手法と、正確無比なデータ入力請負という「守り」の実務力を一本化。事業主様がコア業務に集中し、そのポテンシャルを100%発揮できるよう、最高水準のパフォーマンスで並走します。
+                </p>
+
+                <!-- Two stats -->
+                <div class="grid grid-cols-2 gap-6 pt-6 border-t border-slate-100">
+                    <div class="space-y-1">
+                        <span class="block text-2xl font-black text-brand-primary">攻めの集客</span>
+                        <span class="text-xs text-slate-500 font-medium">時代を捉える広告プロモーション</span>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="block text-2xl font-black text-brand-accent">守りの実務</span>
+                        <span class="text-xs text-slate-500 font-medium">ミスを許さない確かなデータ構築</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Feature cards -->
+            <div class="grid grid-cols-2 gap-5" data-aos="fade-left" data-aos-delay="150">
+
+                <!-- Card 1 -->
+                <div class="grad-border p-7 shadow-lg hover-lift space-y-4 mt-8">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center text-brand-primary">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-base font-bold text-slate-800">迅速な対応</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">常にお客様のスケジュールに配慮し、最も迅速で無駄のないコミュニケーションと納品を徹底します。</p>
+                </div>
+
+                <!-- Card 2 (offset) -->
+                <div class="grad-border p-7 shadow-lg hover-lift space-y-4 mt-8">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-50 to-emerald-100 flex items-center justify-center text-brand-accent">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-base font-bold text-slate-800">確かな品質</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">データ入力における妥協のない校正プロセスを設け、お客様に「安心」してご活用いただける品質をお約束します。</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="grad-border p-7 shadow-lg hover-lift space-y-4 mt-8">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-violet-50 to-violet-100 flex items-center justify-center text-violet-500">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-base font-bold text-slate-800">伴走型サポート</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">単なる外部委託を超え、チームの一員として事業主様と共に課題を解決し、成長を支え続けます。</p>
+                </div>
+
+                <!-- Card 4 (offset) -->
+                <div class="grad-border p-7 shadow-lg hover-lift space-y-4 mt-8">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-50 to-amber-100 flex items-center justify-center text-amber-500">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                        </svg>
+                    </div>
+                    <h4 class="text-base font-bold text-slate-800">高い機密保持</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">お客様の大切な情報を厳重に管理し、安心してご依頼いただけるセキュアな体制を整えています。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ========================================================
+     SERVICES SECTION
+======================================================== -->
+<section id="services" class="py-28 relative overflow-hidden" style="background: linear-gradient(180deg, #F0F4FF 0%, #ffffff 100%);">
+
+    <div class="orb w-[500px] h-[500px] bg-brand-primary/8 bottom-0 left-[-150px]"></div>
+
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+
+        <!-- Section header -->
+        <div class="text-center max-w-2xl mx-auto mb-20" data-aos="fade-up">
+            <span class="section-label mx-auto justify-center">SERVICES</span>
+            <h2 class="text-3xl sm:text-4xl font-black mt-4 text-slate-900 tracking-tight">
+                事業の可能性を加速させる、2つの柱
+            </h2>
+            <div class="w-16 h-1 bg-gradient-to-r from-brand-primary to-brand-accent mx-auto mt-6 rounded-full"></div>
+        </div>
+
+        <!-- Service 01: Advertising -->
+        <div class="grid lg:grid-cols-2 gap-12 items-center mb-24" data-aos="fade-up">
+
+            <!-- Image -->
+            <div class="order-2 lg:order-1 relative group">
+                <div class="absolute inset-0 bg-gradient-to-tr from-brand-primary/30 to-brand-accent/20 rounded-3xl blur-xl scale-95 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/3]">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=85"
+                         alt="広告マーケティング戦略"
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                         onerror="this.src='https://placehold.co/900x675/2563EB/ffffff?text=Advertising'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-slate-900/10 to-transparent"></div>
+                    <div class="absolute bottom-6 left-6">
+                        <span class="text-xs font-bold uppercase tracking-widest bg-brand-primary text-white px-4 py-1.5 rounded-full shadow-lg">01 PROMOTION</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Text -->
+            <div class="order-1 lg:order-2 space-y-6 lg:pl-6">
+                <span class="section-label text-slate-400">01 / ADVERTISING</span>
+                <h3 class="text-3xl font-black text-slate-900 leading-tight">広告事業</h3>
+                <p class="text-slate-600 leading-relaxed">
+                    急速に変容するデジタル社会において、ターゲット層に確実に届くマーケティングプランをご提案します。各種オンライン広告のプランニングから効果測定、クリエイティブ制作まで一気通貫。お客様のビジネス認知拡大と、熱量の高い顧客の獲得を強力にプッシュします。
+                </p>
+                <ul class="space-y-3 pt-2">
+                    <li class="flex items-start gap-3 text-sm text-slate-700">
+                        <span class="mt-0.5 w-5 h-5 bg-blue-50 rounded-full flex items-center justify-center text-brand-primary flex-shrink-0 font-bold text-xs">✓</span>
+                        WEB広告・SNS広告のプランニング＆運用
+                    </li>
+                    <li class="flex items-start gap-3 text-sm text-slate-700">
+                        <span class="mt-0.5 w-5 h-5 bg-blue-50 rounded-full flex items-center justify-center text-brand-primary flex-shrink-0 font-bold text-xs">✓</span>
+                        ターゲット分析に基づく確度の高いアプローチ設計
+                    </li>
+                    <li class="flex items-start gap-3 text-sm text-slate-700">
+                        <span class="mt-0.5 w-5 h-5 bg-blue-50 rounded-full flex items-center justify-center text-brand-primary flex-shrink-0 font-bold text-xs">✓</span>
+                        集客・認知向上を実現するクリエイティブ制作
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Divider -->
+        <div class="w-full h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent mb-24"></div>
+
+        <!-- Service 02: Data Entry -->
+        <div class="grid lg:grid-cols-2 gap-12 items-center" data-aos="fade-up">
+
+            <!-- Text -->
+            <div class="space-y-6 lg:pr-6">
+                <span class="section-label text-slate-400">02 / DATA ENTRY</span>
+                <h3 class="text-3xl font-black text-slate-900 leading-tight">データ入力請負</h3>
+                <p class="text-slate-600 leading-relaxed">
+                    日々の膨大な手書き資料、名簿データ、ECサイトの商品情報登録など、手間の掛かる入力業務を正確・迅速に請け負います。お客様の大切な資産である「データ」を、安全かつ使いやすいフォーマットに整理整頓することで、業務の大幅なスピードアップとコスト削減をお約束します。
+                </p>
+                <ul class="space-y-3 pt-2">
+                    <li class="flex items-start gap-3 text-sm text-slate-700">
+                        <span class="mt-0.5 w-5 h-5 bg-emerald-50 rounded-full flex items-center justify-center text-brand-accent flex-shrink-0 font-bold text-xs">✓</span>
+                        顧客リストや手書きアンケート等のデジタル化
+                    </li>
+                    <li class="flex items-start gap-3 text-sm text-slate-700">
+                        <span class="mt-0.5 w-5 h-5 bg-emerald-50 rounded-full flex items-center justify-center text-brand-accent flex-shrink-0 font-bold text-xs">✓</span>
+                        ECサイト向け商品データ・マスタの一括登録
+                    </li>
+                    <li class="flex items-start gap-3 text-sm text-slate-700">
+                        <span class="mt-0.5 w-5 h-5 bg-emerald-50 rounded-full flex items-center justify-center text-brand-accent flex-shrink-0 font-bold text-xs">✓</span>
+                        高い機密保持体制のもとでの徹底したデータ管理
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Image -->
+            <div class="relative group">
+                <div class="absolute inset-0 bg-gradient-to-tr from-brand-accent/30 to-brand-primary/20 rounded-3xl blur-xl scale-95 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/3]">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=85"
+                         alt="データ入力業務"
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                         onerror="this.src='https://placehold.co/900x675/10B981/ffffff?text=Data+Entry'">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/70 via-slate-900/10 to-transparent"></div>
+                    <div class="absolute bottom-6 left-6">
+                        <span class="text-xs font-bold uppercase tracking-widest bg-brand-accent text-white px-4 py-1.5 rounded-full shadow-lg">02 DATA MANAGEMENT</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ========================================================
+     MESSAGE SECTION
+======================================================== -->
+<section id="message" class="py-28 relative overflow-hidden hero-bg">
+
+    <!-- Background orbs -->
+    <div class="orb w-[600px] h-[600px] bg-brand-primary/15 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+    <div class="orb w-[300px] h-[300px] bg-brand-accent/10 top-10 right-10"></div>
+
+    <!-- Grid pattern -->
+    <div class="absolute inset-0 opacity-[0.03]"
+         style="background-image: linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px); background-size: 60px 60px;">
+    </div>
+
+    <div class="max-w-4xl mx-auto px-6 relative z-10">
+
+        <!-- Section header -->
+        <div class="text-center mb-16" data-aos="fade-up">
+            <span class="section-label text-blue-400 mx-auto justify-center" style="color:#93c5fd;">REPRESENTATIVE MESSAGE</span>
+            <h2 class="text-3xl font-black mt-4 text-white">代表メッセージ</h2>
+            <div class="w-16 h-1 bg-gradient-to-r from-brand-primary to-brand-accent mx-auto mt-6 rounded-full"></div>
+        </div>
+
+        <!-- Message card -->
+        <div class="relative" data-aos="fade-up" data-aos-delay="150">
+
+            <!-- Quote icon -->
+            <div class="absolute -top-6 left-10 w-14 h-14 bg-gradient-to-br from-brand-primary to-blue-600 rounded-2xl flex items-center justify-center text-white shadow-xl shadow-blue-500/30 text-4xl font-serif leading-none z-10 select-none">
+                "
+            </div>
+
+            <div class="bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-8 sm:p-12 md:p-16 shadow-2xl">
+
+                <div class="space-y-6 text-slate-300 leading-relaxed text-base sm:text-lg">
+                    <p class="font-serif text-white text-xl sm:text-2xl font-bold leading-snug mb-8">
+                        お客様が描く理想のビジョンに、<br>実務と戦略を掛け合わせて具現化します。
+                    </p>
+                    <p>
+                        激しく変化するビジネス環境の中で、企業が進化し続けるためには、「スピード」と「リソースの最適化」が最大の鍵となります。しかし、日々の細かな実務処理や、専門知識が必要なプロモーション設計に時間を奪われ、本来の重要な意思決定に専念できないという課題を多くの事業主様が抱えています。
+                    </p>
+                    <p>
+                        私たちは、そうしたビジネスの現場に寄り添い、最も近くで力強くサポートする「右腕（Right Hand）」でありたいという想いから創業いたしました。
+                    </p>
+                    <p>
+                        単なる外部委託の枠を超え、お客様のチームの一員のような親身さと、プロフェッショナルとしての確かな実力を兼ね備え、信頼に応える最高のパフォーマンスをご提供し続けることをお約束いたします。
+                    </p>
+                </div>
+
+                <div class="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <span class="text-[10px] text-slate-400 block tracking-widest font-bold">合同会社Right Hand</span>
+                        <span class="text-sm text-slate-400 font-medium">代表社員</span>
+                    </div>
+                    <div class="text-right">
+                        <span class="font-serif text-2xl sm:text-3xl font-bold text-white tracking-wide">安部 勇司</span>
+                        <span class="text-xs text-slate-400 block mt-1 font-sans">Yuji Abe</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wave divider bottom -->
+    <div class="wave-divider absolute bottom-0 left-0 w-full">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 80" preserveAspectRatio="none" class="w-full h-16 md:h-20">
+            <path d="M0,40 C360,80 720,0 1080,40 C1260,60 1380,20 1440,40 L1440,80 L0,80 Z" fill="#ffffff"/>
+        </svg>
+    </div>
+</section>
+
+
+<!-- ========================================================
+     COMPANY PROFILE SECTION
+======================================================== -->
+<section id="company" class="py-28 bg-white relative overflow-hidden">
+
+    <div class="orb w-[400px] h-[400px] bg-brand-light top-0 right-0 opacity-80"></div>
+
+    <div class="max-w-4xl mx-auto px-6 relative z-10">
+
+        <!-- Section header -->
+        <div class="text-center mb-16" data-aos="fade-up">
+            <span class="section-label mx-auto justify-center">COMPANY PROFILE</span>
+            <h2 class="text-3xl font-black mt-4 text-slate-900">会社概要</h2>
+            <div class="w-16 h-1 bg-gradient-to-r from-brand-primary to-brand-accent mx-auto mt-6 rounded-full"></div>
+        </div>
+
+        <!-- Profile table card -->
+        <div class="rounded-3xl border border-slate-100 overflow-hidden shadow-xl" data-aos="fade-up" data-aos-delay="150">
+
+            <div class="profile-row grid sm:grid-cols-4 px-6 sm:px-10 py-6 border-b border-slate-100">
+                <div class="sm:col-span-1 text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 sm:mb-0 flex items-center gap-2">
+                    <span class="w-1 h-4 bg-brand-primary rounded-full inline-block"></span>会社名
+                </div>
+                <div class="sm:col-span-3 text-slate-900 font-semibold">合同会社Right Hand（Right Hand LLC）</div>
+            </div>
+
+            <div class="profile-row grid sm:grid-cols-4 px-6 sm:px-10 py-6 border-b border-slate-100">
+                <div class="sm:col-span-1 text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 sm:mb-0 flex items-center gap-2">
+                    <span class="w-1 h-4 bg-brand-primary rounded-full inline-block"></span>事業内容
+                </div>
+                <div class="sm:col-span-3 text-slate-900 font-medium leading-relaxed space-y-2">
+                    <div class="flex items-start gap-2">
+                        <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-primary flex-shrink-0"></span>
+                        広告業（WEB広告プランニング、運用、クリエイティブ制作）
+                    </div>
+                    <div class="flex items-start gap-2">
+                        <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-accent flex-shrink-0"></span>
+                        データ入力請負（データベース管理、リスト作成、EC出品支援）
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-row grid sm:grid-cols-4 px-6 sm:px-10 py-6 border-b border-slate-100">
+                <div class="sm:col-span-1 text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 sm:mb-0 flex items-center gap-2">
+                    <span class="w-1 h-4 bg-brand-primary rounded-full inline-block"></span>代表社員
+                </div>
+                <div class="sm:col-span-3 text-slate-900 font-semibold">安部 勇司</div>
+            </div>
+
+            <div class="profile-row grid sm:grid-cols-4 px-6 sm:px-10 py-6">
+                <div class="sm:col-span-1 text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 sm:mb-0 flex items-center gap-2">
+                    <span class="w-1 h-4 bg-brand-primary rounded-full inline-block"></span>所在地
+                </div>
+                <div class="sm:col-span-3 text-slate-900 font-medium leading-relaxed">
+                    〒349-1117<br>埼玉県久喜市南栗橋2-7-18
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ========================================================
+     FOOTER
+======================================================== -->
+<footer class="bg-brand-deep text-white">
+
+    <!-- Top bar -->
+    <div class="border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 py-12 flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+
+            <!-- Brand -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-brand-primary to-brand-accent rounded-xl flex items-center justify-center text-white shadow-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                        <path d="M21 7h-6V5c0-1.65-1.35-3-3-3S9 3.45 9 5v2H3c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2zm-10-2c0-.55.45-1 1-1s1 .45 1 1v2h-2V5zm10 14H3V9h18v10z"/>
+                        <path d="M12 12h2v5h-2zm-3 2h2v3H9zm6-1h2v4h-2z"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-[10px] text-slate-500 block tracking-widest font-bold">合同会社</span>
+                    <span class="text-lg font-black tracking-wider text-white">Right Hand</span>
+                </div>
+            </div>
+
+            <!-- Nav links -->
+            <nav class="flex flex-wrap gap-x-8 gap-y-3 text-sm text-slate-400">
+                <a href="#concept"  class="hover:text-white transition-colors">コンセプト</a>
+                <a href="#services" class="hover:text-white transition-colors">事業内容</a>
+                <a href="#message"  class="hover:text-white transition-colors">メッセージ</a>
+                <a href="#company"  class="hover:text-white transition-colors">会社概要</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="max-w-7xl mx-auto px-6 py-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-600">
+        <p>&copy; 2026 Right Hand LLC. All rights reserved.</p>
+        <p>Designed with excellence for your business growth.</p>
+    </div>
+</footer>
+
+
+<!-- ========================================================
+     SCRIPTS
+======================================================== -->
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+<script>
+    /* ---- AOS Init ---- */
+    AOS.init({
+        duration: 800,
+        once: true,
+        easing: 'ease-out-cubic',
+        offset: 60,
+    });
+
+    /* ---- Sticky Header ---- */
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 40) {
+            header.classList.add('bg-white/90', 'backdrop-blur-md', 'shadow-sm', 'border-b', 'border-slate-100');
+            header.classList.remove('bg-transparent');
+            // Switch logo text color to dark
+            document.querySelectorAll('.nav-link').forEach(el => {
+                el.classList.remove('text-white');
+                el.classList.add('text-slate-600');
+            });
+        } else {
+            header.classList.remove('bg-white/90', 'backdrop-blur-md', 'shadow-sm', 'border-b', 'border-slate-100');
+        }
+    });
+    // Trigger once on load
+    window.dispatchEvent(new Event('scroll'));
+
+    /* ---- Active Nav Highlight ---- */
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                navLinks.forEach(link => {
+                    link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+                });
+            }
+        });
+    }, { rootMargin: '-40% 0px -50% 0px' });
+    sections.forEach(s => observer.observe(s));
+
+    /* ---- Hamburger Menu ---- */
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const hamLines   = hamburger.querySelectorAll('.ham-line');
+
+    hamburger.addEventListener('click', () => {
+        const isOpen = mobileMenu.classList.toggle('open');
+        // Animate hamburger to X
+        if (isOpen) {
+            hamLines[0].style.transform = 'translateY(8px) rotate(45deg)';
+            hamLines[1].style.opacity   = '0';
+            hamLines[2].style.transform = 'translateY(-8px) rotate(-45deg)';
+            hamLines[2].style.width     = '20px';
+        } else {
+            hamLines[0].style.transform = '';
+            hamLines[1].style.opacity   = '';
+            hamLines[2].style.transform = '';
+            hamLines[2].style.width     = '';
+        }
+    });
+
+    // Close mobile menu when a link is clicked
+    mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+            hamLines[0].style.transform = '';
+            hamLines[1].style.opacity   = '';
+            hamLines[2].style.transform = '';
+            hamLines[2].style.width     = '';
+        });
+    });
+</script>
+
+</body>
+</html>
